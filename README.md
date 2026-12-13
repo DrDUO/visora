@@ -42,43 +42,6 @@ So the "server" is just PHP and a database that you can upload with FTP and inst
 
 ---
 
-## Screenshots
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/04_dashboard_light.png" alt="Dashboard, light theme"><br><sub><b>Dashboard.</b> Call ID card (3D, tilts with the pointer), tactile dialpad, live stats, quick-dial favourites with online status.</sub></td>
-    <td width="50%"><img src="docs/screenshots/05_dashboard_dark.png" alt="Dashboard, dark theme"><br><sub><b>Dark theme.</b> Follows the device setting, or choose manually.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/12_video_call.png" alt="Video call"><br><sub><b>Video call.</b> Mute, camera, screen share, picture-in-picture, minimise.</sub></td>
-    <td><img src="docs/screenshots/11_voice_call.png" alt="Voice call"><br><sub><b>Voice call.</b> The avatar rings react to the other person's voice.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/10_incoming_call.png" alt="Incoming call"><br><sub><b>Incoming call.</b> Ringtone, desktop notification, one-tap accept or decline.</sub></td>
-    <td><img src="docs/screenshots/07_call_logs.png" alt="Call history"><br><sub><b>Call history.</b> Filters, search, grouping by day, one-tap call back.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/06_contacts.png" alt="Contacts"><br><sub><b>Contacts.</b> Favourites, nicknames, search and live presence.</sub></td>
-    <td><img src="docs/screenshots/01_login_desktop.png" alt="Sign in"><br><sub><b>Sign in</b> with the 3D brand scene and "Forgot password?".</sub></td>
-  </tr>
-</table>
-
-### Responsive by design
-
-<table>
-  <tr>
-    <td align="center" valign="top"><img src="docs/screenshots/13_dashboard_tablet.png" width="300" alt="Tablet"><br><sub><b>Tablet</b><br>icon-rail sidebar</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/14_dashboard_mobile.png" width="200" alt="Phone dashboard"><br><sub><b>Phone</b></sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/15_mobile_drawer.png" width="200" alt="Phone drawer"><br><sub><b>Left drawer</b></sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/16_mobile_incoming.png" width="200" alt="Phone incoming call"><br><sub><b>Incoming</b></sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/17_mobile_video.png" width="200" alt="Phone video call"><br><sub><b>Video</b></sub></td>
-  </tr>
-</table>
-
-<sub>Screenshots use demonstration accounts and an illustrative synthetic camera image.</sub>
-
----
-
 ## How it works
 
 <p align="center"><img src="docs/assets/visora-call-flow-3d.svg" alt="How a Visora call connects" width="100%"></p>
@@ -186,31 +149,6 @@ Codebase: 30 PHP files (about 3,600 lines), 8 API endpoints, about 1,050 lines o
 Complete instructions, including HTTPS, email, Cloudflare relay setup, upgrading an existing database and troubleshooting, are in [**DEPLOY.md**](DEPLOY.md).
 
 **Requirements:** PHP 7.4+ with `pdo_mysql` and `mbstring`; MySQL 5.7+ or MariaDB 10.3+; HTTPS (browsers block the camera and microphone without it, except on `localhost`).
-
-## Project structure
-
-```
-visora/
-├── index.php register.php forgot_password.php reset_password.php logout.php
-├── dashboard.php contacts.php call_logs.php profile.php settings.php
-├── install.php            Web installer / upgrader (delete after use)
-├── init.php               Locates the private app/ folder
-├── api/                   JSON endpoints (rtc.php is the signaling engine)
-├── app/                   Private: config, bootstrap, libraries, sessions, logs
-│   ├── lib/               helpers, auth, rtc (signaling), mailer, layout
-│   └── migrate.php        Schema creation and safe upgrades
-├── assets/                css, js, fonts, img, icons, ringtones, uploads
-├── database.sql           Optional manual schema
-└── docs/                  Architecture, diagrams, screenshots
-```
-
-## Honest limits
-
-- **Capacity.** Signaling is polling-based, so load grows with the number of signed-in users (about 0.4 requests per second each while idle). Shared hosting suits small to medium communities; larger deployments should use a VPS. See the capacity table in the architecture document.
-- **One-to-one calls.** Group calls are not included (they would need a media server).
-- **Background phones.** A browser that the phone has fully suspended cannot ring; push notifications are not included.
-- **Relay.** Calls between some networks need a TURN relay; configure Cloudflare TURN (free allowance) or your own.
-- **Verification.** Developed and verified end to end on Chromium with PHP 8.3 and MariaDB 10.11 using automated browser tests (not yet included in this repository). Firefox, Safari, PHP 7.4 and MySQL 5.7 are supported by design but have not been tested yet.
 
 ## Roadmap ideas
 
